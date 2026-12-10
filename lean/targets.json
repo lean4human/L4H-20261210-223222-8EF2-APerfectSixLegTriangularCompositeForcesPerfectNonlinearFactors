@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-223222-8EF2-APerfectSixLegTriangularCompositeForcesPerfectNonlinearFactors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $X$ be a finite set (possibly empty) and let $A,B,C:X^2\\to X^2$ be arbitrary maps. Define the composite $U=C^{(23)}B^{(13)}A^{(12)}$ by: if $A(x,y)=(u,v)$, $B(u,z)=(p,w)$ and $C(v,w)=(q,r)$, then $U(x,y,z)=(p,q,r)$. The graph of $U$ is the array with $|X|^3$ rows $(x,y,z,p,q,r)$, one per input triple; the graph of a gate $F$ has rows $(a,b,F_1(a,b),F_2(a,b))$. An array with $n$ columns and rows indexed by $X^s$ has strength $s$ and index one if its projection onto any $s$ distinct columns is a bijection onto $X^s$ (an index-one $\\mathrm{OA}(D^s,n,D,s)$, $D=|X|$). The theorem: if the graph of $U$ has strength three and index one, then the graphs of $A$, $B$ and $C$ each have strength two and index one (i.e. each is an index-one $\\mathrm{OA}(D^2,4,D,2)$). No invertibility or linearity of $A,B,C$ is assumed.",
+          "title": "A perfect six-leg triangular composite forces perfect nonlinear factors",
+          "value": "Pozsgay and Wanless studied perfect six-leg tensors (index-one strength-three orthogonal arrays) written as a triangular circuit of three two-site gates, and asked whether the factor gates must themselves be perfect when they are allowed to be nonlinear. Knowing this restricts searches for such decompositions to perfect gates.\n\nThe proof reduces to the six-flattening criterion (Theorem for c3): a strength-three graph supplies all twenty three-column projections, in particular the twelve that the criterion requires. That criterion shows the factors are perfect. Its engine is the lemma that factors of a permutation matrix with nonnegative integer entries are permutation matrices (c2), which removes any need for invertibility of the gates."
+        },
+        "zh": {
+          "statement": "设 $X$ 为有限集(可为空),$A,B,C:X^2\\to X^2$ 为任意映射。定义复合 $U=C^{(23)}B^{(13)}A^{(12)}$:若 $A(x,y)=(u,v)$,$B(u,z)=(p,w)$,$C(v,w)=(q,r)$,则 $U(x,y,z)=(p,q,r)$。$U$ 的图是由 $|X|^3$ 行 $(x,y,z,p,q,r)$(每个输入三元组一行)构成的阵列;门 $F$ 的图的行为 $(a,b,F_1(a,b),F_2(a,b))$。若一个 $n$ 列、行由 $X^s$ 索引的阵列在任意 $s$ 个不同列上的投影都是到 $X^s$ 的双射,则称其强度为 $s$、指标为一(即指标一的 $\\mathrm{OA}(D^s,n,D,s)$,$D=|X|$)。定理:若 $U$ 的图强度为三且指标为一,则 $A$、$B$、$C$ 的图强度均为二且指标为一(即各为指标一的 $\\mathrm{OA}(D^2,4,D,2)$)。不假设 $A,B,C$ 可逆或线性。",
+          "title": "完美的六腿三角复合强制(非线性)因子门也是完美的",
+          "value": "Pozsgay 与 Wanless 研究了写成由三个双位点门构成的三角形线路的完美六腿张量(指标一、强度三的正交阵列),并问当因子门允许为非线性时,它们是否必须自身也是完美的。知道这一点后,对此类分解的搜索可限制在完美门上。\n\n证明归结为六个展平的判据(c3 的定理):强度为三的图提供全部二十个三列投影,特别是该判据所需的十二个,由此得出因子是完美的。其核心是“非负整数元素的置换矩阵之因子仍为置换矩阵”这一引理(c2),因而无需假设门可逆。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 78–80, 57, 61–63",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. It answers the question of Pozsgay and Wanless (Quantum 8 (2024) 1339, §5, immediately after eq. (5.13)) and uses the circuit and orthogonal-array conventions of their §4 and of Goyeneche–Życzkowski. The note states that a pinned Lean proof exists in an external repository.",
+        "revision": "9282582c032d9d6e50acdb31f99c6cc76d2dae47",
+        "sha256": "4f3ad01066a1c797c4d88c7cf27b959d28a96ff4eeff318c0c14ac40b365b4b7"
+      },
+      "state": "preparing",
+      "target_digest": "91bfaf8dabc71d2b86bd5b8a68e85ddecf02b9fcadfb1692c7535d88bb59edd9"
+    }
+  }
 }
