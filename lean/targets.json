@@ -24,6 +24,30 @@
           "value": "Pozsgay 与 Wanless 研究了写成由三个双位点门构成的三角形线路的完美六腿张量(指标一、强度三的正交阵列),并问当因子门允许为非线性时,它们是否必须自身也是完美的。知道这一点后,对此类分解的搜索可限制在完美门上。\n\n证明归结为六个展平的判据(c3 的定理):强度为三的图提供全部二十个三列投影,特别是该判据所需的十二个,由此得出因子是完美的。其核心是“非负整数元素的置换矩阵之因子仍为置换矩阵”这一引理(c2),因而无需假设门可逆。"
         }
       },
+      "review": {
+        "boundary_cases": "Includes $X=\\varnothing$ (the paper notes every relevant set is empty and the projections are bijective) and $|X|=1$.",
+        "correspondence": {
+          "conclusion": "The graphs of $A$, $B$, $C$ are each index-one orthogonal arrays $\\OA(D^2,4,D,2)$, i.e. every projection onto two distinct of their four columns is a bijection onto $X^2$.",
+          "correspondence": "pwComposite reproduces eq. (wires) exactly: u,v = A(x,y); (p,w) = B(u,z) is computed as B((A(x,y)).1, z); (q,r) = C(v,w) is computed as C((A(x,y)).2, (B(..)).2). The graph rows are (x,y,z,p,q,r) and (a,b,F1,F2), as the source defines them. pwIsIndexOneOA quantifies over all injections Fin s ↪ Fin n and requires the projection R → (Fin s → X) to be bijective. This is the source's 'projection onto any s distinct columns is a bijection onto X^s'. Because rows are indexed by X^3 (resp. X^2), the row count D^s holds automatically. The theorem takes arbitrary maps A,B,C on any finite X, including the empty X that the source explicitly allows. It assumes only strength 3 and index 1 of the composite and concludes strength 2 and index 1 for all three gate graphs, which is exactly Theorem 1. The nonvacuity witness (PW Example 3 over F_5) is valid.",
+          "definitions": "Composite $U=C^{(23)}B^{(13)}A^{(12)}$: with $A(x,y)=(u,v)$, $B(u,z)=(p,w)$, $C(v,w)=(q,r)$, set $U(x,y,z)=(p,q,r)$. Graph of $U$: the $|X|^3$ rows $(x,y,z,p,q,r)$, one per input triple. Graph of $F:X^2\\to X^2$: rows $(a,b,F_1(a,b),F_2(a,b))$. An array with rows indexed by $X^s$ and $n$ columns has strength $s$ and index one if its projection onto any $s$ distinct columns is a bijection onto $X^s$ (index-one $\\OA(D^s,n,D,s)$, $D=|X|$).",
+          "hypotheses": "Only that the graph of $U$ has strength three and index one. No invertibility or linearity of $A,B,C$ is assumed.",
+          "reviewer": "site-review-YlL0-JeNmLEeKwQ7avhFxHA-D3gxtQqMWNnlRHnjk9U",
+          "scope": "Original curated target direct-8ca93805cfe03164ff10433e / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $X$ be a finite set (possibly empty) and let $A,B,C:X^2\\to X^2$ be arbitrary maps. Define the composite $U=C^{(23)}B^{(13)}A^{(12)}$ by: if $A(x,y)=(u,v)$, $B(u,z)=(p,w)$ and $C(v,w)=(q,r)$, then $U(x,y,z)=(p,q,r)$. The graph of $U$ is the array with $|X|^3$ rows $(x,y,z,p,q,r)$, one per input triple; the graph of a gate $F$ has rows $(a,b,F_1(a,b),F_2(a,b))$. An array with $n$ columns and rows indexed by $X^s$ has strength $s$ and index one if its projection onto any $s$ distinct columns is a bijection onto $X^s$ (an index-one $\\mathrm{OA}(D^s,n,D,s)$, $D=|X|$). The theorem: if the graph of $U$ has strength three and index one, then the graphs of $A$, $B$ and $C$ each have strength two and index one (i.e. each is an index-one $\\mathrm{OA}(D^2,4,D,2)$). No invertibility or linearity of $A,B,C$ is assumed."
+        },
+        "dependencies": "Theorem (six) (candidate c3), which itself uses Lemma (matrix) (candidate c2); a strength-three graph supplies all twenty three-column projections, so in particular the twelve used in Theorem (six).",
+        "domains": "$X$ an arbitrary finite type (possibly empty); $A,B,C$ arbitrary functions $X\\times X\\to X\\times X$.",
+        "evidence": {
+          "audit_sha256": "5d535a1fa17876f79154b7510b0eff252066d5737380a2a8493b800229ec2585",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e3d0be66350d202fb0c25dc89c1426fffa3672b1295cf6d93521685875c781ad"
+        },
+        "nonvacuity": "The paper's Example over $\\mathbb F_5$ (the matrices of PW Example 3, with composite $G$, and their non-affine relabelings by $t\\mapsto t^3$) gives gates whose composite is perfect, so the hypothesis is satisfiable for $|X|=5$.",
+        "preparer": "site-publication-9282582c032d9d6e50acdb31f99c6cc76d2dae47",
+        "reviewer": "site-review-YlL0-JeNmLEeKwQ7avhFxHA-D3gxtQqMWNnlRHnjk9U",
+        "source_sha256": "4f3ad01066a1c797c4d88c7cf27b959d28a96ff4eeff318c0c14ac40b365b4b7",
+        "target_digest": "91bfaf8dabc71d2b86bd5b8a68e85ddecf02b9fcadfb1692c7535d88bb59edd9"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "9282582c032d9d6e50acdb31f99c6cc76d2dae47",
         "sha256": "4f3ad01066a1c797c4d88c7cf27b959d28a96ff4eeff318c0c14ac40b365b4b7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "91bfaf8dabc71d2b86bd5b8a68e85ddecf02b9fcadfb1692c7535d88bb59edd9"
     }
   }
