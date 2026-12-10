@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X$ be a finite set (possibly empty) and let $A,B,C:X^2\\to X^2$ be arbitrary maps. Define the composite $U=C^{(23)}B^{(13)}A^{(12)}$ by: if $A(x,y)=(u,v)$, $B(u,z)=(p,w)$ and $C(v,w)=(q,r)$, then $U(x,y,z)=(p,q,r)$. The graph of $U$ is the array with $|X|^3$ rows $(x,y,z,p,q,r)$, one per input triple; the graph of a gate $F$ has rows $(a,b,F_1(a,b),F_2(a,b))$. An array with $n$ columns and rows indexed by $X^s$ has strength $s$ and index one if its projection onto any $s$ distinct columns is a bijection onto $X^s$ (an index-one $\\mathrm{OA}(D^s,n,D,s)$, $D=|X|$). The theorem: if the graph of $U$ has strength three and index one, then the graphs of $A$, $B$ and $C$ each have strength two and index one (i.e. each is an index-one $\\mathrm{OA}(D^2,4,D,2)$). No invertibility or linearity of $A,B,C$ is assumed.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source eq. (circuit)/(wires): A(x,y)=(u,v), B(u,z)=(p,w), C(v,w)=(q,r),\n-- U(x,y,z)=(p,q,r), i.e. U = C^{(23)} B^{(13)} A^{(12)}.\ndef pwComposite {X : Type} (A B C : X × X → X × X) (x y z : X) : X × X × X :=\n  ((B ((A (x, y)).1, z)).1,\n   (C ((A (x, y)).2, (B ((A (x, y)).1, z)).2)).1,\n   (C ((A (x, y)).2, (B ((A (x, y)).1, z)).2)).2)\n\n-- The graph of U: one row (x,y,z,p,q,r) for each input triple (x,y,z).\ndef pwCircuitRow {X : Type} (A B C : X × X → X × X) (t : X × X × X) : Fin 6 → X :=\n  ![t.1, t.2.1, t.2.2,\n    (pwComposite A B C t.1 t.2.1 t.2.2).1,\n    (pwComposite A B C t.1 t.2.1 t.2.2).2.1,\n    (pwComposite A B C t.1 t.2.1 t.2.2).2.2]\n\n-- The graph of a map F : X^2 → X^2: rows (a,b,F_1(a,b),F_2(a,b)).\ndef pwGateRow {X : Type} (F : X × X → X × X) (t : X × X) : Fin 4 → X :=\n  ![t.1, t.2, (F t).1, (F t).2]\n\n-- Index-one strength-s orthogonal array: the projection of the rows onto any\n-- s distinct (ordered) columns is a bijection onto X^s.\ndef pwIsIndexOneOA {R X : Type} (n s : ℕ) (row : R → Fin n → X) : Prop :=\n  ∀ e : Fin s ↪ Fin n, Function.Bijective (fun r : R => fun i : Fin s => row r (e i))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Type) [Fintype X] [DecidableEq X] (A B C : X × X → X × X),\n    pwIsIndexOneOA 6 3 (pwCircuitRow A B C) →\n      pwIsIndexOneOA 4 2 (pwGateRow A) ∧ pwIsIndexOneOA 4 2 (pwGateRow B) ∧\n        pwIsIndexOneOA 4 2 (pwGateRow C)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-9282582c032d9d6e50acdb31f99c6cc76d2dae47",
+  "reading": {
+    "en": {
+      "contribution": "The proof reduces to the six-flattening criterion (Theorem for c3): a strength-three graph supplies all twenty three-column projections, in particular the twelve that the criterion requires. That criterion shows the factors are perfect. Its engine is the lemma that factors of a permutation matrix with nonnegative integer entries are permutation matrices (c2), which removes any need for invertibility of the gates.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. It answers the question of Pozsgay and Wanless (Quantum 8 (2024) 1339, §5, immediately after eq. (5.13)) and uses the circuit and orthogonal-array conventions of their §4 and of Goyeneche–Życzkowski. The note states that a pinned Lean proof exists in an external repository.",
+      "motivation": "Pozsgay and Wanless studied perfect six-leg tensors (index-one strength-three orthogonal arrays) written as a triangular circuit of three two-site gates, and asked whether the factor gates must themselves be perfect when they are allowed to be nonlinear. Knowing this restricts searches for such decompositions to perfect gates.",
+      "statement": "Let $X$ be a finite set (possibly empty) and let $A,B,C:X^2\\to X^2$ be arbitrary maps. Define the composite $U=C^{(23)}B^{(13)}A^{(12)}$ by: if $A(x,y)=(u,v)$, $B(u,z)=(p,w)$ and $C(v,w)=(q,r)$, then $U(x,y,z)=(p,q,r)$. The graph of $U$ is the array with $|X|^3$ rows $(x,y,z,p,q,r)$, one per input triple; the graph of a gate $F$ has rows $(a,b,F_1(a,b),F_2(a,b))$. An array with $n$ columns and rows indexed by $X^s$ has strength $s$ and index one if its projection onto any $s$ distinct columns is a bijection onto $X^s$ (an index-one $\\mathrm{OA}(D^s,n,D,s)$, $D=|X|$). The theorem: if the graph of $U$ has strength three and index one, then the graphs of $A$, $B$ and $C$ each have strength two and index one (i.e. each is an index-one $\\mathrm{OA}(D^2,4,D,2)$). No invertibility or linearity of $A,B,C$ is assumed.",
+      "title": "A perfect six-leg triangular composite forces perfect nonlinear factors"
+    },
+    "zh": {
+      "contribution": "证明归结为六个展平的判据(c3 的定理):强度为三的图提供全部二十个三列投影,特别是该判据所需的十二个,由此得出因子是完美的。其核心是“非负整数元素的置换矩阵之因子仍为置换矩阵”这一引理(c2),因而无需假设门可逆。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明。它回答了 Pozsgay 与 Wanless(Quantum 8 (2024) 1339,§5,紧接式 (5.13) 之后)提出的问题,并使用了他们 §4 以及 Goyeneche–Życzkowski 的线路与正交阵列约定。该文注明在外部仓库中有固定版本的 Lean 证明。",
+      "motivation": "Pozsgay 与 Wanless 研究了写成由三个双位点门构成的三角形线路的完美六腿张量(指标一、强度三的正交阵列),并问当因子门允许为非线性时,它们是否必须自身也是完美的。知道这一点后,对此类分解的搜索可限制在完美门上。",
+      "statement": "设 $X$ 为有限集(可为空),$A,B,C:X^2\\to X^2$ 为任意映射。定义复合 $U=C^{(23)}B^{(13)}A^{(12)}$:若 $A(x,y)=(u,v)$,$B(u,z)=(p,w)$,$C(v,w)=(q,r)$,则 $U(x,y,z)=(p,q,r)$。$U$ 的图是由 $|X|^3$ 行 $(x,y,z,p,q,r)$(每个输入三元组一行)构成的阵列;门 $F$ 的图的行为 $(a,b,F_1(a,b),F_2(a,b))$。若一个 $n$ 列、行由 $X^s$ 索引的阵列在任意 $s$ 个不同列上的投影都是到 $X^s$ 的双射,则称其强度为 $s$、指标为一(即指标一的 $\\mathrm{OA}(D^s,n,D,s)$,$D=|X|$)。定理:若 $U$ 的图强度为三且指标为一,则 $A$、$B$、$C$ 的图强度均为二且指标为一(即各为指标一的 $\\mathrm{OA}(D^2,4,D,2)$)。不假设 $A,B,C$ 可逆或线性。",
+      "title": "完美的六腿三角复合强制(非线性)因子门也是完美的"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-223222-8EF2-APerfectSixLegTriangularCompositeForcesPerfectNonlinearFactors",
+  "review_scope": {
+    "boundary_cases": "Includes $X=\\varnothing$ (the paper notes every relevant set is empty and the projections are bijective) and $|X|=1$.",
+    "correspondence": {
+      "conclusion": "The graphs of $A$, $B$, $C$ are each index-one orthogonal arrays $\\OA(D^2,4,D,2)$, i.e. every projection onto two distinct of their four columns is a bijection onto $X^2$.",
+      "correspondence": "pwComposite reproduces eq. (wires) exactly: u,v = A(x,y); (p,w) = B(u,z) is computed as B((A(x,y)).1, z); (q,r) = C(v,w) is computed as C((A(x,y)).2, (B(..)).2). The graph rows are (x,y,z,p,q,r) and (a,b,F1,F2), as the source defines them. pwIsIndexOneOA quantifies over all injections Fin s ↪ Fin n and requires the projection R → (Fin s → X) to be bijective. This is the source's 'projection onto any s distinct columns is a bijection onto X^s'. Because rows are indexed by X^3 (resp. X^2), the row count D^s holds automatically. The theorem takes arbitrary maps A,B,C on any finite X, including the empty X that the source explicitly allows. It assumes only strength 3 and index 1 of the composite and concludes strength 2 and index 1 for all three gate graphs, which is exactly Theorem 1. The nonvacuity witness (PW Example 3 over F_5) is valid.",
+      "definitions": "Composite $U=C^{(23)}B^{(13)}A^{(12)}$: with $A(x,y)=(u,v)$, $B(u,z)=(p,w)$, $C(v,w)=(q,r)$, set $U(x,y,z)=(p,q,r)$. Graph of $U$: the $|X|^3$ rows $(x,y,z,p,q,r)$, one per input triple. Graph of $F:X^2\\to X^2$: rows $(a,b,F_1(a,b),F_2(a,b))$. An array with rows indexed by $X^s$ and $n$ columns has strength $s$ and index one if its projection onto any $s$ distinct columns is a bijection onto $X^s$ (index-one $\\OA(D^s,n,D,s)$, $D=|X|$).",
+      "hypotheses": "Only that the graph of $U$ has strength three and index one. No invertibility or linearity of $A,B,C$ is assumed.",
+      "reviewer": "site-review-YlL0-JeNmLEeKwQ7avhFxHA-D3gxtQqMWNnlRHnjk9U",
+      "scope": "Original curated target direct-8ca93805cfe03164ff10433e / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $X$ be a finite set (possibly empty) and let $A,B,C:X^2\\to X^2$ be arbitrary maps. Define the composite $U=C^{(23)}B^{(13)}A^{(12)}$ by: if $A(x,y)=(u,v)$, $B(u,z)=(p,w)$ and $C(v,w)=(q,r)$, then $U(x,y,z)=(p,q,r)$. The graph of $U$ is the array with $|X|^3$ rows $(x,y,z,p,q,r)$, one per input triple; the graph of a gate $F$ has rows $(a,b,F_1(a,b),F_2(a,b))$. An array with $n$ columns and rows indexed by $X^s$ has strength $s$ and index one if its projection onto any $s$ distinct columns is a bijection onto $X^s$ (an index-one $\\mathrm{OA}(D^s,n,D,s)$, $D=|X|$). The theorem: if the graph of $U$ has strength three and index one, then the graphs of $A$, $B$ and $C$ each have strength two and index one (i.e. each is an index-one $\\mathrm{OA}(D^2,4,D,2)$). No invertibility or linearity of $A,B,C$ is assumed."
+    },
+    "dependencies": "Theorem (six) (candidate c3), which itself uses Lemma (matrix) (candidate c2); a strength-three graph supplies all twenty three-column projections, so in particular the twelve used in Theorem (six).",
+    "domains": "$X$ an arbitrary finite type (possibly empty); $A,B,C$ arbitrary functions $X\\times X\\to X\\times X$.",
+    "nonvacuity": "The paper's Example over $\\mathbb F_5$ (the matrices of PW Example 3, with composite $G$, and their non-affine relabelings by $t\\mapsto t^3$) gives gates whose composite is perfect, so the hypothesis is satisfiable for $|X|=5$.",
+    "preparer": "site-publication-9282582c032d9d6e50acdb31f99c6cc76d2dae47",
+    "reviewer": "site-review-YlL0-JeNmLEeKwQ7avhFxHA-D3gxtQqMWNnlRHnjk9U",
+    "source_sha256": "4f3ad01066a1c797c4d88c7cf27b959d28a96ff4eeff318c0c14ac40b365b4b7",
+    "target_digest": "91bfaf8dabc71d2b86bd5b8a68e85ddecf02b9fcadfb1692c7535d88bb59edd9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 78–80, 57, 61–63",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. It answers the question of Pozsgay and Wanless (Quantum 8 (2024) 1339, §5, immediately after eq. (5.13)) and uses the circuit and orthogonal-array conventions of their §4 and of Goyeneche–Życzkowski. The note states that a pinned Lean proof exists in an external repository.",
+    "revision": "9282582c032d9d6e50acdb31f99c6cc76d2dae47",
+    "sha256": "4f3ad01066a1c797c4d88c7cf27b959d28a96ff4eeff318c0c14ac40b365b4b7"
+  },
+  "source_digest": "4f3ad01066a1c797c4d88c7cf27b959d28a96ff4eeff318c0c14ac40b365b4b7",
+  "sources": {
+    "README.md": {
+      "sha256": "4f3ad01066a1c797c4d88c7cf27b959d28a96ff4eeff318c0c14ac40b365b4b7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source eq. (circuit)/(wires): A(x,y)=(u,v), B(u,z)=(p,w), C(v,w)=(q,r),\n-- U(x,y,z)=(p,q,r), i.e. U = C^{(23)} B^{(13)} A^{(12)}.\ndef pwComposite {X : Type} (A B C : X × X → X × X) (x y z : X) : X × X × X :=\n  ((B ((A (x, y)).1, z)).1,\n   (C ((A (x, y)).2, (B ((A (x, y)).1, z)).2)).1,\n   (C ((A (x, y)).2, (B ((A (x, y)).1, z)).2)).2)\n\n-- The graph of U: one row (x,y,z,p,q,r) for each input triple (x,y,z).\ndef pwCircuitRow {X : Type} (A B C : X × X → X × X) (t : X × X × X) : Fin 6 → X :=\n  ![t.1, t.2.1, t.2.2,\n    (pwComposite A B C t.1 t.2.1 t.2.2).1,\n    (pwComposite A B C t.1 t.2.1 t.2.2).2.1,\n    (pwComposite A B C t.1 t.2.1 t.2.2).2.2]\n\n-- The graph of a map F : X^2 → X^2: rows (a,b,F_1(a,b),F_2(a,b)).\ndef pwGateRow {X : Type} (F : X × X → X × X) (t : X × X) : Fin 4 → X :=\n  ![t.1, t.2, (F t).1, (F t).2]\n\n-- Index-one strength-s orthogonal array: the projection of the rows onto any\n-- s distinct (ordered) columns is a bijection onto X^s.\ndef pwIsIndexOneOA {R X : Type} (n s : ℕ) (row : R → Fin n → X) : Prop :=\n  ∀ e : Fin s ↪ Fin n, Function.Bijective (fun r : R => fun i : Fin s => row r (e i))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Type) [Fintype X] [DecidableEq X] (A B C : X × X → X × X),\n    pwIsIndexOneOA 6 3 (pwCircuitRow A B C) →\n      pwIsIndexOneOA 4 2 (pwGateRow A) ∧ pwIsIndexOneOA 4 2 (pwGateRow B) ∧\n        pwIsIndexOneOA 4 2 (pwGateRow C)\n",
+    "state": "preparing",
+    "target_digest": "91bfaf8dabc71d2b86bd5b8a68e85ddecf02b9fcadfb1692c7535d88bb59edd9"
+  },
+  "target_id": "proposition"
+}
